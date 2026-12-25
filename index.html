@@ -21,6 +21,7 @@
       --tag-text: #1d4ed8;
       --quote-bg: #f1f5f9;
       --shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.1);
+      --mascot-glow: rgba(37, 99, 235, 0.14);
     }
 
     [data-theme="dark"] {
@@ -36,6 +37,7 @@
       --tag-text: #93c5fd;
       --quote-bg: #161f2c;
       --shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
+      --mascot-glow: rgba(96, 165, 250, 0.18);
     }
 
     * {
@@ -46,6 +48,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     body {
@@ -53,6 +56,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      overflow-x: hidden;
       transition: background-color 0.3s ease, color 0.3s ease;
     }
 
@@ -62,16 +66,16 @@
     }
 
     .container {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
-      padding: 0 22px;
+      padding: 0 20px;
     }
 
     /* Hero + Wave Section */
     .hero-wrapper {
       background: var(--hero-bg);
       position: relative;
-      padding-bottom: 50px;
+      padding-bottom: 64px;
       transition: background 0.3s ease;
     }
 
@@ -79,7 +83,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 24px 0;
+      padding: 20px 0;
     }
 
     .logo {
@@ -113,25 +117,34 @@
       border-color: var(--accent);
     }
 
+    /* Hero Layout with Mascot */
     .hero {
-      padding: 36px 0 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 24px 0 22px;
+    }
+
+    .hero-text {
+      flex: 1;
     }
 
     .badge {
       display: inline-block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--tag-text);
       background: var(--tag-bg);
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 6vw, 3rem);
+      font-size: clamp(1.9rem, 5.5vw, 2.85rem);
       line-height: 1.15;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero h1 span {
@@ -139,15 +152,90 @@
     }
 
     .hero p {
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: var(--muted);
-      max-width: 580px;
+      max-width: 500px;
+    }
+
+    /* Animated Mascot (Gudda) */
+    .mascot-wrap {
+      position: relative;
+      flex-shrink: 0;
+      width: 168px;
+      height: 168px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mascot-bubble {
+      position: absolute;
+      top: -10px;
+      right: 4px;
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(6px) scale(0.9);
+      transition: all 0.25s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .mascot-wrap:hover .mascot-bubble,
+    .mascot-wrap.active .mascot-bubble {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .mascot-svg {
+      width: 158px;
+      height: 158px;
+      animation: floatBob 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 12px 18px var(--mascot-glow));
+    }
+
+    .mascot-hand {
+      transform-origin: 126px 106px;
+      animation: waveHand 1.9s ease-in-out infinite;
+    }
+
+    .mascot-eye {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: blinkEyes 4s infinite;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(22deg); }
+      40% { transform: rotate(-10deg); }
+      60% { transform: rotate(20deg); }
+      80% { transform: rotate(0deg); }
+    }
+
+    @keyframes blinkEyes {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
     }
 
     .wave {
       display: block;
       width: 100%;
-      height: 55px;
+      height: 50px;
       position: absolute;
       bottom: -1px;
       left: 0;
@@ -160,49 +248,59 @@
 
     /* Sections */
     section {
-      padding: 38px 0;
+      padding: 32px 0;
     }
 
     .section-label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       font-weight: 700;
       color: var(--pink);
-      margin-bottom: 10px;
+      margin-bottom: 6px;
       display: block;
     }
 
     .section-title {
-      font-size: 1.65rem;
-      margin-bottom: 22px;
+      font-size: 1.6rem;
+      margin-bottom: 8px;
     }
 
-    /* Quote Card */
+    .section-sub {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+      max-width: 600px;
+    }
+
+    /* Trust Quote Card */
     .quote-box {
       background: var(--quote-bg);
       border-left: 4px solid var(--pink);
       border-radius: 0 14px 14px 0;
-      padding: 22px 24px;
-      font-size: 1.05rem;
-      font-style: italic;
+      padding: 20px 22px;
+      font-size: 1rem;
       color: var(--text);
     }
 
-    .quote-author {
+    .quote-box p {
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+
+    .quote-trust {
       display: block;
-      margin-top: 8px;
       font-style: normal;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      color: var(--muted);
+      color: var(--accent);
     }
 
     /* Projects Grid */
     .projects-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 16px;
     }
 
     .project-card {
@@ -212,7 +310,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px;
+      padding: 20px;
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
@@ -227,16 +325,17 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
     }
 
     .project-card h3 {
-      font-size: 1.25rem;
+      font-size: 1.18rem;
       color: var(--text);
     }
 
     .tag {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 8px;
@@ -246,16 +345,16 @@
     }
 
     .project-card p {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .visit-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--accent);
     }
@@ -268,47 +367,76 @@
       transform: translateX(5px);
     }
 
-    /* Highlights / Services */
+    /* What You Get Cards (5 Balanced Cards) */
     .perks {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 14px;
+      margin-top: 18px;
     }
 
     .perk {
+      flex: 1 1 225px;
+      max-width: 260px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .perk:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .perk-icon {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      display: inline-block;
     }
 
     .perk strong {
       display: block;
       font-family: 'Outfit', sans-serif;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       margin-bottom: 4px;
     }
 
     .perk span {
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--muted);
+      display: block;
+      line-height: 1.5;
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 0 40px;
-      margin-top: 20px;
+      padding: 28px 0 42px;
+      margin-top: 16px;
       text-align: center;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--muted);
+    }
+
+    footer .cta-line {
+      color: var(--text);
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    footer .copyright {
+      font-size: 0.84rem;
     }
 
     /* Floating Circular WhatsApp Button */
     .wa-float {
       position: fixed;
-      right: 22px;
-      bottom: 22px;
+      right: 20px;
+      bottom: 20px;
       width: 58px;
       height: 58px;
       background-color: #25D366;
@@ -320,11 +448,13 @@
       box-shadow: 0 8px 22px rgba(37, 211, 102, 0.45);
       z-index: 999;
       transition: transform 0.22s ease, box-shadow 0.22s ease;
+      animation: waPulse 2.6s infinite;
     }
 
     .wa-float:hover {
       transform: scale(1.1);
       box-shadow: 0 12px 26px rgba(37, 211, 102, 0.6);
+      animation: none;
     }
 
     .wa-float svg {
@@ -332,11 +462,70 @@
       height: 30px;
       fill: currentColor;
     }
+
+    @keyframes waPulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 640px) {
+      .hero-wrapper {
+        padding-bottom: 52px;
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 18px;
+        padding: 14px 0 16px;
+      }
+
+      .hero p {
+        margin: 0 auto;
+        font-size: 0.95rem;
+      }
+
+      .mascot-wrap {
+        width: 144px;
+        height: 144px;
+      }
+
+      .mascot-svg {
+        width: 138px;
+        height: 138px;
+      }
+
+      .wave {
+        height: 36px;
+      }
+
+      section {
+        padding: 26px 0;
+      }
+
+      .perk {
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+
+      footer {
+        padding: 24px 0 92px;
+      }
+
+      .wa-float {
+        width: 54px;
+        height: 54px;
+        right: 16px;
+        bottom: 16px;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <!-- HERO + ABOUT ME -->
+  <!-- HERO + ABOUT ME + ANIMATED MASCOT -->
   <div class="hero-wrapper">
     <div class="container">
       <header>
@@ -345,11 +534,55 @@
       </header>
 
       <div class="hero">
-        <span class="badge">Available for New Projects</span>
-        <h1>Hi, main <span>Abhinav Pandey</span> hu.</h1>
-        <p>
-          Main local shops, gyms, coaching centers aur businesses ke liye clean, fast aur mobile-friendly websites banata hu — pocket-friendly budget mein.
-        </p>
+        <div class="hero-text">
+          <span class="badge">Available for New Projects</span>
+          <h1>Hi, I'm <span>Abhinav Pandey</span>.</h1>
+          <p>
+            I build clean, fast, and modern websites that help businesses stand out online and bring in more customers — crafted with care at honest prices.
+          </p>
+        </div>
+
+        <!-- Cute Animated Mascot (Gudda) -->
+        <div class="mascot-wrap" id="mascot" title="Say hi!">
+          <div class="mascot-bubble" id="mascotBubble">Hi there! 👋</div>
+          <svg class="mascot-svg" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft Backdrop Circle -->
+            <circle cx="90" cy="94" r="68" fill="#2563EB" fill-opacity="0.12"/>
+            <!-- Hoodie Body -->
+            <path d="M52 148C52 122 68 110 90 110C112 110 128 122 128 148V154H52V148Z" fill="#2563EB"/>
+            <!-- Hoodie Neck / Collar -->
+            <path d="M74 112C78 120 102 120 106 112" stroke="#93C5FD" stroke-width="5" stroke-linecap="round"/>
+            <!-- Laptop in Front -->
+            <rect x="64" y="132" width="52" height="24" rx="5" fill="#1E293B"/>
+            <circle cx="90" cy="144" r="3" fill="#60A5FA"/>
+            <!-- Waving Right Arm -->
+            <g class="mascot-hand">
+              <path d="M124 122C138 114 146 98 148 84" stroke="#2563EB" stroke-width="14" stroke-linecap="round"/>
+              <circle cx="149" cy="80" r="8" fill="#FDBA74"/>
+            </g>
+            <!-- Left Arm -->
+            <path d="M56 126C48 134 50 144 62 144" stroke="#1D4ED8" stroke-width="13" stroke-linecap="round"/>
+            <!-- Ears -->
+            <circle cx="52" cy="76" r="8" fill="#FDBA74"/>
+            <circle cx="128" cy="76" r="8" fill="#FDBA74"/>
+            <!-- Head -->
+            <circle cx="90" cy="74" r="38" fill="#FED7AA"/>
+            <!-- Hair -->
+            <path d="M52 68C52 44 68 32 92 32C116 32 130 46 128 68C122 54 106 50 90 50C72 50 60 56 52 68Z" fill="#0F172A"/>
+            <path d="M78 36C84 26 98 26 104 34" stroke="#0F172A" stroke-width="7" stroke-linecap="round"/>
+            <!-- Cheeks -->
+            <circle cx="68" cy="83" r="4.5" fill="#FB7185" fill-opacity="0.45"/>
+            <circle cx="112" cy="83" r="4.5" fill="#FB7185" fill-opacity="0.45"/>
+            <!-- Blinking Eyes -->
+            <ellipse class="mascot-eye" cx="76" cy="74" rx="4.2" ry="5" fill="#0F172A"/>
+            <ellipse class="mascot-eye" cx="104" cy="74" rx="4.2" ry="5" fill="#0F172A"/>
+            <!-- Eye Sparkles -->
+            <circle cx="77.5" cy="72.5" r="1.4" fill="#FFFFFF"/>
+            <circle cx="105.5" cy="72.5" r="1.4" fill="#FFFFFF"/>
+            <!-- Happy Smile -->
+            <path d="M80 86C84 92 96 92 100 86" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
       </div>
     </div>
 
@@ -361,70 +594,86 @@
 
   <main class="container">
 
-    <!-- QUOTE SECTION -->
+    <!-- TRUST QUOTE SECTION -->
     <section>
       <div class="quote-box">
-        "Achhi website sirf dikhne ke liye nahi hoti — wo aapke business ka bharosa banati hai aur customers laati hai."
-        <span class="quote-author">— Design Philosophy</span>
+        <p>"Your website is your business's first impression. I focus on clean design, smooth performance, and honest support so your customers trust you from the very first click."</p>
+        <span class="quote-trust">✓ Quality First &nbsp;•&nbsp; On-Time Delivery &nbsp;•&nbsp; Full Support</span>
       </div>
     </section>
 
-    <!-- MERI WEBSITES / DEMOS -->
+    <!-- MY WEBSITES / SAMPLE SHOWCASE -->
     <section id="projects">
       <span class="section-label">Portfolio</span>
-      <h2 class="section-title">Meri Websites</h2>
+      <h2 class="section-title">My Websites</h2>
+      <p class="section-sub">
+        Explore a few sample previews of my work style — every website I build is custom-designed for your unique business.
+      </p>
 
       <div class="projects-grid">
 
-        <!-- Project 1: School Portal -->
+        <!-- Project 1 -->
         <a href="coaching.html" class="project-card">
           <div class="project-top">
             <h3>School & Coaching Portal</h3>
             <span class="tag">Web App</span>
           </div>
-          <p>Teacher uploads, assignments, exam schedule, attendance aur fees record dekhne ke liye complete student-teacher portal.</p>
-          <span class="visit-link">Live Demo Dekho <span class="arrow">→</span></span>
+          <p>Student-teacher dashboard for attendance, fees, assignments, and exams.</p>
+          <span class="visit-link">View Live Preview <span class="arrow">→</span></span>
         </a>
 
-        <!-- Project 2: Gym Website -->
+        <!-- Project 2 -->
         <a href="gym.html" class="project-card">
           <div class="project-top">
             <h3>Fitness & Gym Website</h3>
             <span class="tag">Business Site</span>
           </div>
-          <p>Modern dark theme, membership plans, trainers showcase aur direct WhatsApp trial booking button ke saath.</p>
-          <span class="visit-link">Live Demo Dekho <span class="arrow">→</span></span>
+          <p>Bold dark layout with membership plans, trainers, and WhatsApp booking.</p>
+          <span class="visit-link">View Live Preview <span class="arrow">→</span></span>
         </a>
 
-        <!-- Project 3: Real Estate Website -->
+        <!-- Project 3 -->
         <a href="realestate.html" class="project-card">
           <div class="project-top">
-            <h3>Real Estate & Property Showcase</h3>
+            <h3>Real Estate Showcase</h3>
             <span class="tag">Landing Page</span>
           </div>
-          <p>Flats aur plots listing cards, location details aur seedha WhatsApp/call inquiry system local builders ke liye.</p>
-          <span class="visit-link">Live Demo Dekho <span class="arrow">→</span></span>
+          <p>Clean property listings with instant WhatsApp and call inquiries.</p>
+          <span class="visit-link">View Live Preview <span class="arrow">→</span></span>
         </a>
 
       </div>
     </section>
 
-    <!-- SHORT WHY WORK WITH ME -->
+    <!-- WHAT YOU GET (5 CARDS) -->
     <section>
       <span class="section-label">What You Get</span>
       <h2 class="section-title">Simple, Fast & Reliable</h2>
       <div class="perks">
         <div class="perk">
+          <span class="perk-icon">📱</span>
           <strong>Mobile-First Design</strong>
-          <span>Phone aur laptop dono par ekdum clean dikhti hai.</span>
+          <span>Looks sharp and runs smoothly on every phone, tablet, and laptop.</span>
         </div>
         <div class="perk">
+          <span class="perk-icon">💬</span>
           <strong>Direct WhatsApp Leads</strong>
-          <span>Customers seedha ek click mein aapko message kar sakte hain.</span>
+          <span>Visitors can message or call your business in a single tap.</span>
         </div>
         <div class="perk">
-          <strong>Kam Budget, Fast Delivery</strong>
-          <span>Bina kisi hidden charge ke time par ready website.</span>
+          <span class="perk-icon">⚡</span>
+          <strong>Fast & Affordable</strong>
+          <span>Quick turnaround with transparent, budget-friendly pricing.</span>
+        </div>
+        <div class="perk">
+          <span class="perk-icon">🎨</span>
+          <strong>Custom-Built Layout</strong>
+          <span>Tailored to match your brand colors, style, and business goals.</span>
+        </div>
+        <div class="perk">
+          <span class="perk-icon">🤝</span>
+          <strong>Easy Future Updates</strong>
+          <span>Simple, hassle-free support whenever you want to add new details.</span>
         </div>
       </div>
     </section>
@@ -433,13 +682,14 @@
 
   <footer>
     <div class="container">
-      © 2026 Abhinav Pandey • Website banwani hai? Neeche WhatsApp button par tap karein.
+      <p class="cta-line">Tap the WhatsApp button below to get a beautiful website for your business.</p>
+      <p class="copyright">© 2026 Abhinav Pandey</p>
     </div>
   </footer>
 
   <!-- FLOATING WHATSAPP BUTTON -->
   <a
-    href="https://wa.me/919076888452?text=Hello%20Abhinav,%20mujhe%20apne%20business%20ke%20liye%20website%20banwani%20hai."
+    href="https://wa.me/919076888452?text=Hello%20Abhinav,%20I%20would%20like%20to%20get%20a%20website%20built%20for%20my%20business."
     class="wa-float"
     target="_blank"
     rel="noopener noreferrer"
@@ -451,6 +701,7 @@
   </a>
 
   <script>
+    // Dark / Light Mode Toggle
     const btn = document.getElementById('themeToggle');
     const html = document.documentElement;
 
@@ -458,6 +709,19 @@
       const isDark = html.getAttribute('data-theme') === 'dark';
       html.setAttribute('data-theme', isDark ? 'light' : 'dark');
       btn.textContent = isDark ? '🌙' : '☀️';
+    });
+
+    // Mascot Tap Greeting
+    const mascot = document.getElementById('mascot');
+    const bubble = document.getElementById('mascotBubble');
+    const greetings = ["Hi there! 👋", "Let's build! 🚀", "Need a site? 💻"];
+    let gIndex = 0;
+
+    mascot.addEventListener('click', () => {
+      gIndex = (gIndex + 1) % greetings.length;
+      bubble.textContent = greetings[gIndex];
+      mascot.classList.add('active');
+      setTimeout(() => mascot.classList.remove('active'), 2000);
     });
   </script>
 
