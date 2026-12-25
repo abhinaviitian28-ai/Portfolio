@@ -13,8 +13,8 @@
   <style>
     :root {
       --bg: #f8faff;
-      --dot-color: rgba(37, 99, 235, 0.11);
-      --bg-card: rgba(255, 255, 255, 0.9);
+      --dot-color: rgba(37, 99, 235, 0.12);
+      --bg-card: rgba(255, 255, 255, 0.94);
       --border: #dde6f5;
       --hero-bg: radial-gradient(circle at 12% 20%, #dbeafe 0%, transparent 45%),
                  radial-gradient(circle at 88% 15%, #fce7f3 0%, transparent 45%),
@@ -36,8 +36,8 @@
 
     [data-theme="dark"] {
       --bg: #0b1120;
-      --dot-color: rgba(148, 163, 184, 0.1);
-      --bg-card: rgba(22, 32, 50, 0.92);
+      --dot-color: rgba(148, 163, 184, 0.12);
+      --bg-card: rgba(22, 32, 50, 0.95);
       --border: #24344d;
       --hero-bg: radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.32) 0%, transparent 48%),
                  radial-gradient(circle at 88% 15%, rgba(225, 29, 116, 0.22) 0%, transparent 48%),
@@ -80,52 +80,43 @@
       transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* Ambient Background Orbs */
+    /* Lightweight Lag-Free Ambient Glows (Zero Blur Overhead) */
     .bg-orbs {
       position: fixed;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
       z-index: -1;
+      contain: strict;
     }
 
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(75px);
-      opacity: 0.28;
-      animation: driftOrb 14s ease-in-out infinite alternate;
     }
 
     .orb-1 {
-      width: 320px;
-      height: 320px;
-      background: #3b82f6;
-      top: 30%;
-      left: -100px;
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.16) 0%, transparent 70%);
+      top: 22%;
+      left: -180px;
     }
 
     .orb-2 {
-      width: 300px;
-      height: 300px;
-      background: #ec4899;
-      top: 62%;
-      right: -100px;
-      animation-delay: -5s;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.14) 0%, transparent 70%);
+      top: 52%;
+      right: -180px;
     }
 
     .orb-3 {
-      width: 260px;
-      height: 260px;
-      background: #8b5cf6;
-      bottom: 5%;
-      left: 35%;
-      animation-delay: -9s;
-    }
-
-    @keyframes driftOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(35px, -30px) scale(1.12); }
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.14) 0%, transparent 70%);
+      bottom: -80px;
+      left: 28%;
     }
 
     h1, h2, h3, .logo {
@@ -184,7 +175,7 @@
       border: 1px solid var(--border);
       padding: 8px 14px;
       border-radius: 999px;
-      transition: all 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
     .nav-pill:hover {
@@ -246,14 +237,21 @@
       height: 8px;
       background: #22c55e;
       border-radius: 50%;
-      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
-      animation: dotPulse 1.5s infinite;
+      position: relative;
     }
 
-    @keyframes dotPulse {
-      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
-      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    .live-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: dotRing 1.6s ease-out infinite;
+    }
+
+    @keyframes dotRing {
+      0% { transform: scale(1); opacity: 0.75; }
+      100% { transform: scale(2.6); opacity: 0; }
     }
 
     .hero h1 {
@@ -344,6 +342,7 @@
       box-shadow: var(--card-shadow);
       z-index: 2;
       animation: chipFloat 3.4s ease-in-out infinite;
+      will-change: transform;
     }
 
     .chip-1 { top: 8px; left: -6px; color: #2563eb; animation-delay: 0s; }
@@ -351,8 +350,8 @@
     .chip-3 { bottom: 24px; right: -8px; color: #7c3aed; animation-delay: -2.2s; }
 
     @keyframes chipFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -7px, 0); }
     }
 
     .mascot-bubble {
@@ -369,18 +368,20 @@
       z-index: 3;
       animation: bubblePop 4s ease-in-out infinite;
       white-space: nowrap;
+      will-change: transform;
     }
 
     @keyframes bubblePop {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-4px) scale(1.04); }
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(0, -4px, 0) scale(1.04); }
     }
 
     .mascot-svg {
       width: 175px;
       height: 175px;
       animation: floatBob 3s ease-in-out infinite;
-      filter: drop-shadow(0 14px 22px var(--mascot-glow));
+      filter: drop-shadow(0 12px 18px var(--mascot-glow));
+      will-change: transform;
     }
 
     .mascot-hand {
@@ -395,8 +396,8 @@
     }
 
     @keyframes floatBob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -10px, 0); }
     }
 
     @keyframes waveHand {
@@ -426,7 +427,7 @@
       transition: fill 0.3s ease;
     }
 
-    /* Running Marquee Strip */
+    /* Ultra-Smooth GPU Running Marquee Strip */
     .marquee-wrap {
       background: var(--strip-bg);
       color: var(--strip-text);
@@ -434,13 +435,22 @@
       overflow: hidden;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      contain: layout paint;
     }
 
     .marquee-track {
       display: flex;
       width: max-content;
+      will-change: transform;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
       gap: 28px;
-      animation: marqueeScroll 22s linear infinite;
+      padding-right: 28px;
+      flex-shrink: 0;
     }
 
     .marquee-item {
@@ -459,8 +469,8 @@
     }
 
     @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
     }
 
     /* Sections */
@@ -552,7 +562,6 @@
       box-shadow: var(--shadow);
     }
 
-    /* Mini Website Mockup Banner */
     .preview-banner {
       height: 128px;
       padding: 12px;
@@ -597,23 +606,21 @@
     .mini-badge {
       font-size: 0.68rem;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
-      backdrop-filter: blur(4px);
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
 
     .mini-ui {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 10px;
       padding: 10px 12px;
       color: #ffffff;
-      backdrop-filter: blur(6px);
       transition: transform 0.25s ease;
     }
 
@@ -693,8 +700,6 @@
       border-radius: 16px;
       padding: 18px;
       box-shadow: var(--card-shadow);
-      position: relative;
-      overflow: hidden;
     }
 
     .step-num {
@@ -719,7 +724,7 @@
       color: var(--muted);
     }
 
-    /* What You Get (6 Balanced Colorful Cards) */
+    /* What You Get (6 Balanced Colorful Cards with Crisp Centered SVG Icons) */
     .perks {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -731,7 +736,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px;
+      padding: 20px;
       box-shadow: var(--card-shadow);
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
@@ -743,47 +748,64 @@
     }
 
     .perk-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: inline-flex;
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
-    .ic-blue { background: rgba(37, 99, 235, 0.14); }
-    .ic-green { background: rgba(34, 197, 94, 0.14); }
-    .ic-amber { background: rgba(245, 158, 11, 0.16); }
-    .ic-pink { background: rgba(225, 29, 116, 0.14); }
-    .ic-purple { background: rgba(124, 58, 237, 0.14); }
-    .ic-teal { background: rgba(13, 148, 136, 0.16); }
+    .perk-icon svg {
+      width: 23px;
+      height: 23px;
+      stroke-width: 2.2;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .ic-blue   { background: rgba(37, 99, 235, 0.14);  color: #2563eb; }
+    .ic-green  { background: rgba(22, 163, 74, 0.14);  color: #16a34a; }
+    .ic-amber  { background: rgba(217, 119, 6, 0.15);  color: #d97706; }
+    .ic-pink   { background: rgba(225, 29, 116, 0.14); color: #e11d74; }
+    .ic-teal   { background: rgba(13, 148, 136, 0.15); color: #0d9488; }
+    .ic-purple { background: rgba(124, 58, 237, 0.14); color: #7c3aed; }
+
+    [data-theme="dark"] .ic-blue   { color: #60a5fa; }
+    [data-theme="dark"] .ic-green  { color: #4ade80; }
+    [data-theme="dark"] .ic-amber  { color: #fbbf24; }
+    [data-theme="dark"] .ic-pink   { color: #f472b6; }
+    [data-theme="dark"] .ic-teal   { color: #2dd4bf; }
+    [data-theme="dark"] .ic-purple { color: #a78bfa; }
 
     .perk strong {
       display: block;
       font-family: 'Outfit', sans-serif;
-      font-size: 1.04rem;
-      margin-bottom: 4px;
+      font-size: 1.05rem;
+      margin-bottom: 5px;
+      color: var(--text);
     }
 
-    .perk span {
+    .perk p {
       font-size: 0.87rem;
       color: var(--muted);
-      display: block;
-      line-height: 1.5;
+      line-height: 1.55;
+      margin: 0;
     }
 
     /* Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
+      transform: translate3d(0, 20px, 0);
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     .reveal.show {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
     }
 
     /* Footer */
@@ -833,6 +855,7 @@
       justify-content: center;
       position: relative;
       box-shadow: 0 8px 24px rgba(37, 211, 102, 0.5);
+      will-change: transform;
       animation: waRapidBounce 1.15s ease-in-out infinite;
     }
 
@@ -843,6 +866,7 @@
       inset: 0;
       border-radius: 50%;
       border: 2.5px solid #25D366;
+      will-change: transform, opacity;
       animation: waRapidRing 1.25s cubic-bezier(0.2, 0.7, 0.4, 1) infinite;
     }
 
@@ -877,10 +901,10 @@
     }
 
     @keyframes waRapidBounce {
-      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
-      25% { transform: translateY(-6px) rotate(-6deg) scale(1.06); }
-      50% { transform: translateY(0) rotate(6deg) scale(1); }
-      75% { transform: translateY(-3px) rotate(-3deg) scale(1.04); }
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+      25% { transform: translate3d(0, -6px, 0) rotate(-6deg) scale(1.06); }
+      50% { transform: translate3d(0, 0, 0) rotate(6deg) scale(1); }
+      75% { transform: translate3d(0, -3px, 0) rotate(-3deg) scale(1.04); }
     }
 
     @keyframes waRapidRing {
@@ -979,7 +1003,7 @@
 </head>
 <body>
 
-  <!-- Soft Animated Background Orbs -->
+  <!-- Lightweight Ambient Glows -->
   <div class="bg-orbs">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
@@ -1051,24 +1075,27 @@
     </svg>
   </div>
 
-  <!-- RUNNING INDUSTRIES STRIP -->
+  <!-- SMOOTH RUNNING INDUSTRIES STRIP -->
   <div class="marquee-wrap">
     <div class="marquee-track">
-      <span class="marquee-item">🏪 Local Shops <span class="marquee-dot">•</span></span>
-      <span class="marquee-item">🏋️ Gyms & Fitness <span class="marquee-dot">•</span></span>
-      <span class="marquee-item">🏫 Schools & Coaching <span class="marquee-dot">•</span></span>
-      <span class="marquee-item">🏠 Real Estate <span class="marquee-dot">•</span></span>
-      <span class="marquee-item">💇 Salons & Spas <span class="marquee-dot">•</span></span>
-      <span class="marquee-item">🍽️ Restaurants & Cafes <span class="marquee-dot">•</span></span>
-      <span class="marquee-item">🏥 Clinics & Doctors <span class="marquee-dot">•</span></span>
-      <!-- Duplicate for Seamless Loop -->
-      <span class="marquee-item">🏪 Local Shops <span class="marquee-dot">•</span></span>
-      <span class="marquee-item">🏋️ Gyms & Fitness <span class="marquee-dot">•</span></span>
-      <span class="marquee-item">🏫 Schools & Coaching <span class="marquee-dot">•</span></span>
-      <span class="marquee-item">🏠 Real Estate <span class="marquee-dot">•</span></span>
-      <span class="marquee-item">💇 Salons & Spas <span class="marquee-dot">•</span></span>
-      <span class="marquee-item">🍽️ Restaurants & Cafes <span class="marquee-dot">•</span></span>
-      <span class="marquee-item">🏥 Clinics & Doctors <span class="marquee-dot">•</span></span>
+      <div class="marquee-group">
+        <span class="marquee-item">🏪 Local Shops <span class="marquee-dot">•</span></span>
+        <span class="marquee-item">🏋️ Gyms & Fitness <span class="marquee-dot">•</span></span>
+        <span class="marquee-item">🏫 Schools & Coaching <span class="marquee-dot">•</span></span>
+        <span class="marquee-item">🏠 Real Estate <span class="marquee-dot">•</span></span>
+        <span class="marquee-item">💇 Salons & Spas <span class="marquee-dot">•</span></span>
+        <span class="marquee-item">🍽️ Restaurants & Cafes <span class="marquee-dot">•</span></span>
+        <span class="marquee-item">🏥 Clinics & Doctors <span class="marquee-dot">•</span></span>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span class="marquee-item">🏪 Local Shops <span class="marquee-dot">•</span></span>
+        <span class="marquee-item">🏋️ Gyms & Fitness <span class="marquee-dot">•</span></span>
+        <span class="marquee-item">🏫 Schools & Coaching <span class="marquee-dot">•</span></span>
+        <span class="marquee-item">🏠 Real Estate <span class="marquee-dot">•</span></span>
+        <span class="marquee-item">💇 Salons & Spas <span class="marquee-dot">•</span></span>
+        <span class="marquee-item">🍽️ Restaurants & Cafes <span class="marquee-dot">•</span></span>
+        <span class="marquee-item">🏥 Clinics & Doctors <span class="marquee-dot">•</span></span>
+      </div>
     </div>
   </div>
 
@@ -1190,40 +1217,52 @@
       </div>
     </section>
 
-    <!-- WHAT YOU GET (6 COLORFUL CARDS INCLUDING SECURITY) -->
+    <!-- WHAT YOU GET (6 COLORFUL CARDS WITH CRISP CENTERED ICONS) -->
     <section id="benefits" class="reveal">
       <span class="section-label">What You Get</span>
       <h2 class="section-title">Simple, Fast & Reliable</h2>
       <div class="perks">
         <div class="perk">
-          <span class="perk-icon ic-blue">📱</span>
+          <div class="perk-icon ic-blue">
+            <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+          </div>
           <strong>Mobile-First Design</strong>
-          <span>Looks sharp and runs smoothly on every phone, tablet, and laptop.</span>
+          <p>Looks sharp and runs smoothly on every phone, tablet, and laptop.</p>
         </div>
         <div class="perk">
-          <span class="perk-icon ic-green">💬</span>
+          <div class="perk-icon ic-green">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          </div>
           <strong>Direct WhatsApp Leads</strong>
-          <span>Visitors can message or call your business in a single tap.</span>
+          <p>Visitors can message or call your business in a single tap.</p>
         </div>
         <div class="perk">
-          <span class="perk-icon ic-amber">⚡</span>
+          <div class="perk-icon ic-amber">
+            <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          </div>
           <strong>Fast & Affordable</strong>
-          <span>Quick turnaround with transparent, budget-friendly pricing.</span>
+          <p>Quick turnaround with transparent, budget-friendly pricing.</p>
         </div>
         <div class="perk">
-          <span class="perk-icon ic-pink">🎨</span>
+          <div class="perk-icon ic-pink">
+            <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"></circle><circle cx="17.5" cy="10.5" r=".5"></circle><circle cx="8.5" cy="7.5" r=".5"></circle><circle cx="6.5" cy="12.5" r=".5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.75 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z"></path></svg>
+          </div>
           <strong>Custom-Built Layout</strong>
-          <span>Tailored to match your brand colors, style, and business goals.</span>
+          <p>Tailored to match your brand colors, style, and business goals.</p>
         </div>
         <div class="perk">
-          <span class="perk-icon ic-teal">🛡️</span>
+          <div class="perk-icon ic-teal">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+          </div>
           <strong>Safe & HTTPS Secured</strong>
-          <span>Built with SSL encryption and clean security practices to protect your site.</span>
+          <p>Built with SSL encryption and clean security practices to protect your site.</p>
         </div>
         <div class="perk">
-          <span class="perk-icon ic-purple">🤝</span>
+          <div class="perk-icon ic-purple">
+            <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
+          </div>
           <strong>Easy Future Updates</strong>
-          <span>Simple, hassle-free support whenever you want to add new details.</span>
+          <p>Simple, hassle-free support whenever you want to add new details.</p>
         </div>
       </div>
     </section>
@@ -1281,9 +1320,10 @@
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('show');
+          observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
 
     reveals.forEach(el => observer.observe(el));
 
