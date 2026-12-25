@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Security Headers -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Abhinav Pandey — Web Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -716,18 +719,15 @@
       color: var(--muted);
     }
 
-    /* What You Get (5 Colorful Cards) */
+    /* What You Get (6 Balanced Colorful Cards) */
     .perks {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 14px;
       margin-top: 18px;
     }
 
     .perk {
-      flex: 1 1 240px;
-      max-width: 280px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -758,6 +758,7 @@
     .ic-amber { background: rgba(245, 158, 11, 0.16); }
     .ic-pink { background: rgba(225, 29, 116, 0.14); }
     .ic-purple { background: rgba(124, 58, 237, 0.14); }
+    .ic-teal { background: rgba(13, 148, 136, 0.16); }
 
     .perk strong {
       display: block;
@@ -893,6 +894,10 @@
       .steps-grid {
         grid-template-columns: 1fr;
       }
+
+      .perks {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (max-width: 640px) {
@@ -947,9 +952,8 @@
         padding: 28px 0;
       }
 
-      .perk {
-        flex: 1 1 100%;
-        max-width: 100%;
+      .perks {
+        grid-template-columns: 1fr;
       }
 
       footer {
@@ -1011,7 +1015,7 @@
         <div class="mascot-wrap" id="mascot" title="Tap to say hi!">
           <div class="float-chip chip-1">&lt;/&gt; Clean Code</div>
           <div class="float-chip chip-2">⚡ Fast Load</div>
-          <div class="float-chip chip-3">🎨 Modern UI</div>
+          <div class="float-chip chip-3">🛡️ Secure Build</div>
           <div class="mascot-bubble" id="mascotBubble">Hi there! 👋</div>
 
           <svg class="mascot-svg" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1073,9 +1077,10 @@
     <!-- TRUST QUOTE SECTION -->
     <section class="reveal">
       <div class="quote-box">
-        <p>"Your website is your business's first impression. I focus on clean design, smooth performance, and honest support so your customers trust you from the very first click."</p>
+        <p>"Your website is your business's first impression. I focus on clean design, strong security, and honest support so your customers trust you from the very first click."</p>
         <div class="trust-pills">
           <span class="trust-pill">✓ Quality First</span>
+          <span class="trust-pill">✓ HTTPS Secured</span>
           <span class="trust-pill">✓ On-Time Delivery</span>
           <span class="trust-pill">✓ Full Support</span>
         </div>
@@ -1092,7 +1097,7 @@
 
       <div class="projects-grid">
 
-        <!-- Project 1: School Website (LIVE LINK ADDED) -->
+        <!-- Project 1: School Website -->
         <a href="https://abhinaviitian28-ai.github.io/kanhaiyalalagrawal/" target="_blank" rel="noopener noreferrer" class="project-card">
           <div class="preview-banner preview-school">
             <div class="mini-topbar">
@@ -1185,7 +1190,7 @@
       </div>
     </section>
 
-    <!-- WHAT YOU GET (5 COLORFUL CARDS) -->
+    <!-- WHAT YOU GET (6 COLORFUL CARDS INCLUDING SECURITY) -->
     <section id="benefits" class="reveal">
       <span class="section-label">What You Get</span>
       <h2 class="section-title">Simple, Fast & Reliable</h2>
@@ -1209,6 +1214,11 @@
           <span class="perk-icon ic-pink">🎨</span>
           <strong>Custom-Built Layout</strong>
           <span>Tailored to match your brand colors, style, and business goals.</span>
+        </div>
+        <div class="perk">
+          <span class="perk-icon ic-teal">🛡️</span>
+          <strong>Safe & HTTPS Secured</strong>
+          <span>Built with SSL encryption and clean security practices to protect your site.</span>
         </div>
         <div class="perk">
           <span class="perk-icon ic-purple">🤝</span>
@@ -1257,7 +1267,7 @@
     // Mascot Tap Greeting
     const mascot = document.getElementById('mascot');
     const bubble = document.getElementById('mascotBubble');
-    const greetings = ["Hi there! 👋", "Let's build! 🚀", "Need a site? 💻", "Fast delivery! ⚡"];
+    const greetings = ["Hi there! 👋", "Let's build! 🚀", "Need a site? 💻", "Fast & Secure! 🛡️"];
     let gIndex = 0;
 
     mascot.addEventListener('click', () => {
@@ -1276,6 +1286,18 @@
     }, { threshold: 0.12 });
 
     reveals.forEach(el => observer.observe(el));
+
+    // Basic Right-Click & DevTools Shortcut Deterrence
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) ||
+        (e.ctrlKey && e.key.toUpperCase() === 'U')
+      ) {
+        e.preventDefault();
+      }
+    });
   </script>
 
 </body>
