@@ -24,7 +24,7 @@
       --accent: #2563eb;
       --purple: #7c3aed;
       --pink: #e11d74;
-      --tag-bg: #e0e7ff;
+      --tag-bg: #eef2ff;
       --tag-text: #1d4ed8;
       --quote-bg: linear-gradient(135deg, #ffffff 0%, #eef2ff 100%);
       --shadow: 0 14px 32px -12px rgba(37, 99, 235, 0.18);
@@ -80,7 +80,7 @@
       transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* Lightweight Lag-Free Ambient Glows (Zero Blur Overhead) */
+    /* Lightweight Lag-Free Ambient Glows */
     .bg-orbs {
       position: fixed;
       inset: 0;
@@ -475,7 +475,7 @@
 
     /* Sections */
     section {
-      padding: 38px 0;
+      padding: 34px 0;
     }
 
     .section-label {
@@ -506,19 +506,15 @@
       border: 1px solid var(--border);
       border-left: 5px solid var(--pink);
       border-radius: 16px;
-      padding: 22px 24px;
+      padding: 20px 24px;
       box-shadow: var(--card-shadow);
-      position: relative;
-      overflow: hidden;
     }
 
     .quote-box p {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-style: italic;
       color: var(--text);
       margin-bottom: 12px;
-      position: relative;
-      z-index: 1;
     }
 
     .trust-pills {
@@ -528,7 +524,7 @@
     }
 
     .trust-pill {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       padding: 4px 11px;
       border-radius: 999px;
@@ -536,7 +532,78 @@
       color: var(--accent);
     }
 
-    /* Projects Grid with Mini Visual Previews */
+    /* Compact Clutter-Free About Me Card */
+    .about-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--card-shadow);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .about-bio h2 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .about-bio p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .about-bio p strong {
+      color: var(--text);
+    }
+
+    .work-style {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-left: 22px;
+      border-left: 1px solid var(--border);
+    }
+
+    .style-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .style-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .style-item strong {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .style-item span {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Projects Grid with Mini Visual Previews + Tech Tags */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -563,7 +630,7 @@
     }
 
     .preview-banner {
-      height: 128px;
+      height: 124px;
       padding: 12px;
       display: flex;
       flex-direction: column;
@@ -657,16 +724,35 @@
     }
 
     .project-card h3 {
-      font-size: 1.15rem;
+      font-size: 1.14rem;
       color: var(--text);
       margin-bottom: 6px;
     }
 
     .project-card p {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       flex: 1;
+    }
+
+    /* Clean Tech Stack Pills */
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tech-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid var(--border);
+      letter-spacing: 0.01em;
     }
 
     .visit-link {
@@ -914,9 +1000,17 @@
 
     /* Tablet & Mobile Responsive */
     @media (max-width: 820px) {
+      .about-card,
       .projects-grid,
       .steps-grid {
         grid-template-columns: 1fr;
+      }
+
+      .work-style {
+        padding-left: 0;
+        padding-top: 16px;
+        border-left: none;
+        border-top: 1px solid var(--border);
       }
 
       .perks {
@@ -973,7 +1067,12 @@
       }
 
       section {
-        padding: 28px 0;
+        padding: 26px 0;
+      }
+
+      .about-card {
+        padding: 20px;
+        gap: 16px;
       }
 
       .perks {
@@ -1010,12 +1109,13 @@
     <div class="orb orb-3"></div>
   </div>
 
-  <!-- HERO + ABOUT ME + ANIMATED MASCOT -->
+  <!-- HERO + ANIMATED MASCOT -->
   <div class="hero-wrapper">
     <div class="container">
       <header>
         <a href="#" class="logo">Abhinav<span>.</span></a>
         <div class="header-actions">
+          <a href="#about" class="nav-pill">About</a>
           <a href="#projects" class="nav-pill">My Work</a>
           <a href="#benefits" class="nav-pill">Why Me</a>
           <button class="theme-btn" id="themeToggle" aria-label="Toggle Dark Mode">🌙</button>
@@ -1114,7 +1214,44 @@
       </div>
     </section>
 
-    <!-- MY WEBSITES / VISUAL PREVIEW CARDS -->
+    <!-- COMPACT ABOUT ME SECTION (TRUST + WORKING STYLE) -->
+    <section id="about" class="reveal">
+      <span class="section-label">About Me</span>
+      <div class="about-card">
+        <div class="about-bio">
+          <h2>Who I Am & How I Work</h2>
+          <p>
+            I'm <strong>Abhinav Pandey</strong>, an independent web developer helping local businesses, schools, gyms, and brands build a strong online presence. Instead of complex jargon, I keep things simple — listening to what you need, sharing live progress on your phone, and delivering a clean site that actually brings inquiries.
+          </p>
+        </div>
+
+        <div class="work-style">
+          <div class="style-item">
+            <span class="style-dot">1</span>
+            <div>
+              <strong>Direct & Clear Talk</strong>
+              <span>No agency delays — you talk directly with me on WhatsApp.</span>
+            </div>
+          </div>
+          <div class="style-item">
+            <span class="style-dot">2</span>
+            <div>
+              <strong>Live Preview Before Final</strong>
+              <span>Check your site on your phone and suggest tweaks anytime.</span>
+            </div>
+          </div>
+          <div class="style-item">
+            <span class="style-dot">3</span>
+            <div>
+              <strong>Honest, Transparent Pricing</strong>
+              <span>Clear upfront cost with zero hidden charges or surprises.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY WEBSITES / VISUAL PREVIEW CARDS + TECH STACK -->
     <section id="projects" class="reveal">
       <span class="section-label">Portfolio</span>
       <h2 class="section-title">My Websites</h2>
@@ -1142,7 +1279,13 @@
           </div>
           <div class="project-body">
             <h3>School & Coaching Portal</h3>
-            <p>Complete student-teacher portal for attendance, fees, assignments, and exams.</p>
+            <p>Multi-page student-teacher portal for attendance, fees, assignments, and exams.</p>
+            <div class="tech-tags">
+              <span class="tech-pill">HTML5</span>
+              <span class="tech-pill">CSS3</span>
+              <span class="tech-pill">JavaScript</span>
+              <span class="tech-pill">Firebase</span>
+            </div>
             <span class="visit-link">Open Live Site <span class="arrow">→</span></span>
           </div>
         </a>
@@ -1164,7 +1307,13 @@
           </div>
           <div class="project-body">
             <h3>Fitness & Gym Website</h3>
-            <p>Bold dark layout with membership plans, trainers, and WhatsApp booking.</p>
+            <p>Bold dark layout with working BMI calculator, trainers, and membership plans.</p>
+            <div class="tech-tags">
+              <span class="tech-pill">HTML5</span>
+              <span class="tech-pill">CSS3</span>
+              <span class="tech-pill">JavaScript</span>
+              <span class="tech-pill">Responsive UI</span>
+            </div>
             <span class="visit-link">View Live Preview <span class="arrow">→</span></span>
           </div>
         </a>
@@ -1186,7 +1335,13 @@
           </div>
           <div class="project-body">
             <h3>Real Estate Showcase</h3>
-            <p>Clean property listings with instant WhatsApp and call inquiries.</p>
+            <p>Luxury showcase with live property filter and Home Loan EMI calculator.</p>
+            <div class="tech-tags">
+              <span class="tech-pill">HTML5</span>
+              <span class="tech-pill">CSS3</span>
+              <span class="tech-pill">JavaScript</span>
+              <span class="tech-pill">Interactive UI</span>
+            </div>
             <span class="visit-link">View Live Preview <span class="arrow">→</span></span>
           </div>
         </a>
