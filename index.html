@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhinav Pandey — Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-card: #f8fafc;
+      --border: #e2e8f0;
+      --hero-bg: linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --pink: #e11d74;
+      --tag-bg: #e0e7ff;
+      --tag-text: #1d4ed8;
+      --quote-bg: #f1f5f9;
+      --shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e141b;
+      --bg-card: #161f2c;
+      --border: #233044;
+      --hero-bg: linear-gradient(180deg, #172554 0%, #0f172a 100%);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --pink: #ff3b8d;
+      --tag-bg: #1e293b;
+      --tag-text: #93c5fd;
+      --quote-bg: #161f2c;
+      --shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Outfit', system-ui, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Hero + Wave Section */
+    .hero-wrapper {
+      background: var(--hero-bg);
+      position: relative;
+      padding-bottom: 50px;
+      transition: background 0.3s ease;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--pink);
+    }
+
+    .theme-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.06);
+      border-color: var(--accent);
+    }
+
+    .hero {
+      padding: 36px 0 30px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--tag-text);
+      background: var(--tag-bg);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 580px;
+    }
+
+    .wave {
+      display: block;
+      width: 100%;
+      height: 55px;
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+    }
+
+    .wave path {
+      fill: var(--bg);
+      transition: fill 0.3s ease;
+    }
+
+    /* Sections */
+    section {
+      padding: 38px 0;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: var(--pink);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      margin-bottom: 22px;
+    }
+
+    /* Quote Card */
+    .quote-box {
+      background: var(--quote-bg);
+      border-left: 4px solid var(--pink);
+      border-radius: 0 14px 14px 0;
+      padding: 22px 24px;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--text);
+    }
+
+    .quote-author {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .project-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .project-card h3 {
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      white-space: nowrap;
+    }
+
+    .project-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .visit-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .visit-link .arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .project-card:hover .visit-link .arrow {
+      transform: translateX(5px);
+    }
+
+    /* Highlights / Services */
+    .perks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .perk {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .perk strong {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .perk span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Floating Circular WhatsApp Button */
+    .wa-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 58px;
+      height: 58px;
+      background-color: #25D366;
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.45);
+      z-index: 999;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 26px rgba(37, 211, 102, 0.6);
+    }
+
+    .wa-float svg {
+      width: 30px;
+      height: 30px;
+      fill: currentColor;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO + ABOUT ME -->
+  <div class="hero-wrapper">
+    <div class="container">
+      <header>
+        <a href="#" class="logo">Abhinav<span>.</span></a>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle Dark Mode">🌙</button>
+      </header>
+
+      <div class="hero">
+        <span class="badge">Available for New Projects</span>
+        <h1>Hi, main <span>Abhinav Pandey</span> hu.</h1>
+        <p>
+          Main local shops, gyms, coaching centers aur businesses ke liye clean, fast aur mobile-friendly websites banata hu — pocket-friendly budget mein.
+        </p>
+      </div>
+    </div>
+
+    <!-- Smooth Wave Divider -->
+    <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,64 C320,128 720,0 1440,80 L1440,120 L0,120 Z"></path>
+    </svg>
+  </div>
+
+  <main class="container">
+
+    <!-- QUOTE SECTION -->
+    <section>
+      <div class="quote-box">
+        "Achhi website sirf dikhne ke liye nahi hoti — wo aapke business ka bharosa banati hai aur customers laati hai."
+        <span class="quote-author">— Design Philosophy</span>
+      </div>
+    </section>
+
+    <!-- MERI WEBSITES / DEMOS -->
+    <section id="projects">
+      <span class="section-label">Portfolio</span>
+      <h2 class="section-title">Meri Websites</h2>
+
+      <div class="projects-grid">
+
+        <!-- Project 1: School Portal -->
+        <a href="coaching.html" class="project-card">
+          <div class="project-top">
+            <h3>School & Coaching Portal</h3>
+            <span class="tag">Web App</span>
+          </div>
+          <p>Teacher uploads, assignments, exam schedule, attendance aur fees record dekhne ke liye complete student-teacher portal.</p>
+          <span class="visit-link">Live Demo Dekho <span class="arrow">→</span></span>
+        </a>
+
+        <!-- Project 2: Gym Website -->
+        <a href="gym.html" class="project-card">
+          <div class="project-top">
+            <h3>Fitness & Gym Website</h3>
+            <span class="tag">Business Site</span>
+          </div>
+          <p>Modern dark theme, membership plans, trainers showcase aur direct WhatsApp trial booking button ke saath.</p>
+          <span class="visit-link">Live Demo Dekho <span class="arrow">→</span></span>
+        </a>
+
+        <!-- Project 3: Real Estate Website -->
+        <a href="realestate.html" class="project-card">
+          <div class="project-top">
+            <h3>Real Estate & Property Showcase</h3>
+            <span class="tag">Landing Page</span>
+          </div>
+          <p>Flats aur plots listing cards, location details aur seedha WhatsApp/call inquiry system local builders ke liye.</p>
+          <span class="visit-link">Live Demo Dekho <span class="arrow">→</span></span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- SHORT WHY WORK WITH ME -->
+    <section>
+      <span class="section-label">What You Get</span>
+      <h2 class="section-title">Simple, Fast & Reliable</h2>
+      <div class="perks">
+        <div class="perk">
+          <strong>Mobile-First Design</strong>
+          <span>Phone aur laptop dono par ekdum clean dikhti hai.</span>
+        </div>
+        <div class="perk">
+          <strong>Direct WhatsApp Leads</strong>
+          <span>Customers seedha ek click mein aapko message kar sakte hain.</span>
+        </div>
+        <div class="perk">
+          <strong>Kam Budget, Fast Delivery</strong>
+          <span>Bina kisi hidden charge ke time par ready website.</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Abhinav Pandey • Website banwani hai? Neeche WhatsApp button par tap karein.
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a
+    href="https://wa.me/919076888452?text=Hello%20Abhinav,%20mujhe%20apne%20business%20ke%20liye%20website%20banwani%20hai."
+    class="wa-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contact on WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16.002 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.2 28.8l6.58-1.72c1.88 1.03 4.01 1.57 6.22 1.57 7.06 0 12.8-5.74 12.8-12.8s-5.74-12.65-12.8-12.65zm0 23.25c-1.97 0-3.9-.53-5.58-1.53l-.4-.24-3.9 1.02 1.04-3.8-.26-.41a10.57 10.57 0 0 1-1.62-5.64c0-5.85 4.76-10.6 10.62-10.6 2.83 0 5.5 1.1 7.5 3.1a10.55 10.55 0 0 1 3.1 7.5c0 5.85-4.76 10.6-10.5 10.6zm5.82-7.95c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1.01 1.24-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.55-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.55.08-.84.4-.29.32-1.11 1.08-1.11 2.64s1.14 3.06 1.3 3.27c.16.21 2.24 3.42 5.42 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37z"/>
+    </svg>
+  </a>
+
+  <script>
+    const btn = document.getElementById('themeToggle');
+    const html = document.documentElement;
+
+    btn.addEventListener('click', () => {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      btn.textContent = isDark ? '🌙' : '☀️';
+    });
+  </script>
+
+</body>
+</html>
